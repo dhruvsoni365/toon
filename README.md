@@ -28,6 +28,7 @@ TOON achieves CSV-like compactness while adding explicit structure that helps LL
 - [Format Overview](#format-overview)
 - [API](#api)
 - [Using TOON in LLM Prompts](#using-toon-in-llm-prompts)
+  - [Describing Schemas in TOON](#describing-schemas-in-toon)
 - [Notes and Limitations](#notes-and-limitations)
 - [Syntax Cheatsheet](#syntax-cheatsheet)
 - [Other Implementations](#other-implementations)
@@ -1215,6 +1216,101 @@ Task: Return only users with role "user" as TOON. Use the same header. Set [N] t
 
 > [!TIP]
 > For large uniform tables, use `encode(data, { delimiter: '\t' })` and tell the model "fields are tab-separated." Tabs often tokenize better than commas and reduce the need for quote-escaping.
+
+### Describing Schemas in TOON
+
+When prompting LLMs to generate TOON output, you have two main approaches for describing the expected schema:
+
+#### 1. Using Field Descriptions (Recommended for Complex Schemas)
+
+Describe what each field should contain directly in your prompt. This approach is more powerful for complex requirements and gives the LLM clear semantic guidance:
+
+````
+Return movie recommendations in TOON format with the following structure:
+
+```toon
+movies[N]{name,notes,reason,confidence}:
+```
+
+Where:
+- `name`: The title of the movie
+- `notes`: Brief description of the movie's content and themes
+- `reason`: Explanation of why this movie is recommended
+- `confidence`: Assessment level (high/medium/low)
+
+Provide 3-5 recommendations based on the user's preferences.
+````
+
+**Advantages:**
+- Clear semantic meaning for each field
+- Better for complex or nuanced requirements
+- Allows detailed constraints (e.g., "confidence must be high/medium/low")
+- More flexible for varying data types
+
+#### 2. Using Examples (Recommended for Simple Schemas)
+
+Show one or more complete examples. This approach is more concise and works well for straightforward schemas:
+
+````
+Return movie recommendations in TOON format. Example:
+
+```toon
+movies[3]{name,notes,reason,confidence}:
+  Inception,"Mind-bending sci-fi thriller about dreams","Complex narrative matches your interest in psychological films",high
+  The Matrix,"Groundbreaking cyberpunk action","Revolutionary visual effects and philosophical themes",high
+  Interstellar,"Epic space exploration drama","Combines hard science with emotional storytelling",medium
+```
+
+Provide 3-5 recommendations based on the user's preferences.
+````
+
+**Advantages:**
+- Concise and self-documenting
+- Shows exact formatting expectations
+- Demonstrates quoting rules and data patterns
+- Faster for LLMs to parse
+
+#### 3. Hybrid Approach (Best for Production Use)
+
+Combine both methods for maximum clarity:
+
+````
+Return movie recommendations in TOON format:
+
+```toon
+movies[N]{name,notes,reason,confidence}:
+  "Example Movie","Brief content description","Why recommended","high"
+```
+
+Field descriptions:
+- `name`: Movie title (quoted if contains commas)
+- `notes`: 1-2 sentence description of content/themes
+- `reason`: Why this matches the user's preferences
+- `confidence`: Must be exactly "high", "medium", or "low"
+
+Provide 3-5 recommendations.
+````
+
+#### Best Practices
+
+**Use field descriptions when:**
+- Fields have complex validation rules (e.g., enums, ranges)
+- Semantic meaning isn't obvious from field names
+- You need to specify data types or formats
+- The schema is new or unfamiliar to the model
+
+**Use examples when:**
+- The schema is simple and self-explanatory
+- You want to show exact formatting (quotes, delimiters)
+- Field names are descriptive enough
+- You're working with common data patterns
+
+**General tips:**
+- Always specify the array header format: `arrayName[N]{field1,field2,...}:`
+- Mention the delimiter if using tabs or pipes: `delimiter: tab` or `delimiter: |`
+- State whether `[N]` should be the actual count or a placeholder
+- For nested structures, show the full example with proper indentation
+- Remind the model about quoting rules if fields may contain commas or special characters
 
 ## Syntax Cheatsheet
 
