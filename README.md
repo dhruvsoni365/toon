@@ -1216,6 +1216,102 @@ Task: Return only users with role "user" as TOON. Use the same header. Set [N] t
 > [!TIP]
 > For large uniform tables, use `encode(data, { delimiter: '\t' })` and tell the model "fields are tab-separated." Tabs often tokenize better than commas and reduce the need for quote-escaping.
 
+### Describing Schemas
+
+When prompting LLMs to generate TOON data, you often need to describe what each field should contain. Here are four effective approaches:
+
+#### 1. Inline Comments (Simplest)
+
+Add field descriptions as comments above the header:
+
+````
+Generate 5 movie recommendations in TOON format.
+
+```toon
+# Fields: id (number), title (string), year (number), rating (1-10), genre (string)
+movies[5]{id,title,year,rating,genre}:
+  1,The Shawshank Redemption,1994,9.3,Drama
+  2,The Godfather,1972,9.2,Crime
+  ...
+```
+````
+
+**Best for:** Quick prompts, simple schemas, when field names are self-explanatory.
+
+#### 2. Separate Schema Block (Most Explicit)
+
+Define the schema before showing the data format:
+
+````
+Generate user data in TOON format.
+
+**Schema:**
+- `id`: Unique integer identifier
+- `name`: Full name (first + last)
+- `email`: Valid email address
+- `role`: One of: admin, user, guest
+- `active`: Boolean (true/false)
+
+**Format:**
+```toon
+users[N]{id,name,email,role,active}:
+  1,Alice Johnson,alice@example.com,admin,true
+  2,Bob Smith,bob@example.com,user,true
+```
+````
+
+**Best for:** Complex schemas, when field constraints matter, API-like data structures.
+
+#### 3. Example-Based (Most Natural)
+
+Show a complete example with descriptive sample data:
+
+````
+Return movie recommendations in this format:
+
+```toon
+movies[3]{id,title,year,rating,genre}:
+  1,The Shawshank Redemption,1994,9.3,Drama
+  2,Inception,2010,8.8,Sci-Fi
+  3,The Dark Knight,2008,9.0,Action
+```
+
+Generate 5 similar recommendations for thriller movies.
+````
+
+**Best for:** When the model needs to understand data patterns, style, or value ranges.
+
+#### 4. Hybrid (Schema + Example)
+
+Combine explicit schema with a concrete example:
+
+````
+Generate product data with these fields:
+- `sku`: Product code (format: ABC-1234)
+- `name`: Product name
+- `price`: Decimal price in USD
+- `stock`: Integer quantity available
+- `category`: One of: electronics, clothing, books
+
+Example output:
+```toon
+products[2]{sku,name,price,stock,category}:
+  ELC-1001,Wireless Mouse,29.99,150,electronics
+  CLO-2034,Cotton T-Shirt,19.99,75,clothing
+```
+
+Now generate 5 products in the electronics category.
+````
+
+**Best for:** Complex requirements where both structure and examples help, teaching the model a new domain.
+
+#### Recommendations
+
+- **Start simple:** Use inline comments for straightforward cases
+- **Be explicit when needed:** Use separate schema blocks for complex types, enums, or validation rules
+- **Show, don't just tell:** Examples help models understand value formats (dates, IDs, etc.)
+- **Combine approaches:** Hybrid works well for teaching new patterns while maintaining clarity
+
 ## Syntax Cheatsheet
 
 <details>
