@@ -87,7 +87,7 @@ See [benchmarks](#benchmarks) for concrete comparisons across different data str
 ## Benchmarks
 
 > [!TIP]
-> Try the interactive [Format Tokenization Playground](https://www.curiouslychase.com/playground/format-tokenization-exploration) to compare token usage across CSV, JSON, YAML, and TOON with your own data.
+> Try the **[TOON Playground](./packages/playground)** to interactively convert between JSON and TOON formats with real-time token counting. You can also explore the [Format Tokenization Playground](https://www.curiouslychase.com/playground/format-tokenization-exploration) to compare token usage across CSV, JSON, YAML, and TOON with your own data.
 
 Benchmarks are organized into two tracks to ensure fair comparisons:
 
