@@ -1216,6 +1216,108 @@ Task: Return only users with role "user" as TOON. Use the same header. Set [N] t
 > [!TIP]
 > For large uniform tables, use `encode(data, { delimiter: '\t' })` and tell the model "fields are tab-separated." Tabs often tokenize better than commas and reduce the need for quote-escaping.
 
+### Describing Schemas
+
+When prompting LLMs to generate TOON output, you often need to describe what each field should contain. There are several effective approaches:
+
+#### 1. Inline Field Descriptions
+
+Add field descriptions as comments or in prose before the TOON block:
+
+````
+Generate movie recommendations in TOON format where:
+- title: movie name
+- year: release year (number)
+- genre: primary genre
+- rating: IMDb rating (1-10)
+
+Return 3 movies as:
+
+```toon
+movies[3]{title,year,genre,rating}:
+```
+````
+
+**Best for:** Simple schemas with straightforward field meanings.
+
+#### 2. Schema Block with Example
+
+Define the schema structure, then show an example:
+
+````
+Schema:
+```toon
+movies[N]{title,year,genre,rating}:
+  <string>,<number>,<string>,<number>
+```
+
+Example:
+```toon
+movies[2]{title,year,genre,rating}:
+  Inception,2010,Sci-Fi,8.8
+  The Matrix,1999,Sci-Fi,8.7
+```
+
+Task: Generate 5 action movies from the 2010s following this schema.
+````
+
+**Best for:** Complex schemas where showing the data types and structure helps.
+
+#### 3. Example-Based (Recommended)
+
+Show 1-2 example rows with descriptive values:
+
+````
+Generate movie recommendations in this format:
+
+```toon
+movies[2]{title,year,genre,rating}:
+  Inception,2010,Sci-Fi,8.8
+  The Shawshank Redemption,1994,Drama,9.3
+```
+
+Task: Add 3 more highly-rated thriller movies from the 2000s.
+````
+
+**Best for:** Most use cases – models learn both structure and content expectations from examples.
+
+#### 4. Hybrid Approach
+
+Combine schema definition with examples for complex cases:
+
+````
+Generate user activity data:
+
+Fields:
+- userId: unique identifier (number)
+- action: one of [login, logout, purchase, view]
+- timestamp: ISO 8601 format
+- metadata: JSON object with action-specific data
+
+Example:
+```toon
+activities[2]{userId,action,timestamp,metadata}:
+  101,login,2025-01-15T10:30:00Z,"{\"ip\":\"192.168.1.1\"}"
+  101,purchase,2025-01-15T10:35:00Z,"{\"itemId\":\"SKU-123\",\"amount\":29.99}"
+```
+
+Task: Generate 5 activities for userId 102 including at least one of each action type.
+````
+
+**Best for:** Complex schemas with validation rules, enums, or nested structures.
+
+#### Quick Comparison
+
+| Approach | Clarity | Verbosity | Best Use Case |
+|----------|---------|-----------|---------------|
+| Inline descriptions | ⭐⭐⭐ | Low | Simple schemas, quick tasks |
+| Schema + Example | ⭐⭐⭐⭐ | Medium | Teaching format, complex types |
+| Example-based | ⭐⭐⭐⭐⭐ | Low | Most scenarios, natural learning |
+| Hybrid | ⭐⭐⭐⭐⭐ | High | Complex validation, enums, constraints |
+
+> [!NOTE]
+> The example-based approach (option 3) is recommended for most use cases. Models are excellent at pattern matching, and seeing actual data helps them understand both structure and content expectations without verbose descriptions.
+
 ## Syntax Cheatsheet
 
 <details>
