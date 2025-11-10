@@ -1216,6 +1216,106 @@ Task: Return only users with role "user" as TOON. Use the same header. Set [N] t
 > [!TIP]
 > For large uniform tables, use `encode(data, { delimiter: '\t' })` and tell the model "fields are tab-separated." Tabs often tokenize better than commas and reduce the need for quote-escaping.
 
+### Describing Schemas
+
+When prompting LLMs to generate TOON data, you often need to describe what each field should contain. There are several effective approaches:
+
+#### 1. Inline Field Descriptions (Comments)
+
+Add field descriptions as comments above the header. This keeps schema and data together:
+
+````
+Generate movie recommendations in TOON format:
+
+```toon
+# Fields:
+# - title: Movie title (string)
+# - year: Release year (integer)
+# - rating: IMDb rating (float, 0-10)
+# - genres: Array of genre strings
+recommendations[N]{title,year,rating,genres}:
+```
+
+Return 5 sci-fi movies from the 2010s.
+````
+
+**Best for:** Simple schemas where field types and constraints are straightforward.
+
+#### 2. Separate Schema Block
+
+Define the schema explicitly before showing the data structure:
+
+````
+Schema:
+- `title` (string): Movie title
+- `year` (integer): Release year, 1900-2025
+- `rating` (float): IMDb rating, 0.0-10.0
+- `genres` (array<string>): List of genres (e.g., "Sci-Fi", "Drama")
+
+Generate data in TOON format:
+
+```toon
+recommendations[N]{title,year,rating,genres}:
+```
+
+Return 5 highly-rated sci-fi movies from the 2010s.
+````
+
+**Best for:** Complex schemas with detailed constraints, validation rules, or when you need to reference the schema multiple times.
+
+#### 3. Example-Based (Show, Don't Tell)
+
+Provide sample data with descriptive values. Models learn the pattern from examples:
+
+````
+Generate movie recommendations in TOON format. Example:
+
+```toon
+recommendations[2]{title,year,rating,genres}:
+  Inception,2010,8.8,"[3]: Sci-Fi,Thriller,Action"
+  Interstellar,2014,8.7,"[2]: Sci-Fi,Drama"
+```
+
+Return 5 similar sci-fi movies from the 2010s with ratings above 8.0.
+````
+
+**Best for:** When the data structure is self-explanatory, or when you want the model to match a specific format/style.
+
+#### 4. Hybrid Approach (Schema + Example)
+
+Combine schema definitions with examples for maximum clarity:
+
+````
+Schema:
+- `title`: Movie title (string)
+- `year`: Release year (integer, 1900-2025)
+- `rating`: IMDb rating (float, 0.0-10.0)
+- `genres`: Array of genre strings
+
+Example output:
+
+```toon
+recommendations[2]{title,year,rating,genres}:
+  Inception,2010,8.8,"[3]: Sci-Fi,Thriller,Action"
+  Interstellar,2014,8.7,"[2]: Sci-Fi,Drama"
+```
+
+Generate 5 highly-rated sci-fi movies from the 2010s in the same format.
+````
+
+**Best for:** Complex schemas where you need both explicit constraints and format examples, or when working with less capable models.
+
+#### Recommendations
+
+- **For simple tabular data:** Use inline comments or examples
+- **For complex nested structures:** Use separate schema blocks
+- **For strict validation needs:** Use schema blocks with explicit constraints
+- **For style matching:** Use examples with descriptive sample data
+- **When in doubt:** Start with examples – they're the most natural for LLMs
+
+> [!NOTE]
+> TOON's self-documenting structure (field headers, length markers) means you often need less schema description than with JSON. The format itself conveys much of the structure.
+
 ## Syntax Cheatsheet
 
 <details>
