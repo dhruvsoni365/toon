@@ -31,6 +31,7 @@ TOON achieves CSV-like compactness while adding explicit structure that helps LL
 - [Notes and Limitations](#notes-and-limitations)
 - [Syntax Cheatsheet](#syntax-cheatsheet)
 - [Other Implementations](#other-implementations)
+- [Community Tools & Resources](#community-tools--resources)
 
 ## Why TOON?
 
@@ -1293,6 +1294,19 @@ Task: Return only users with role "user" as TOON. Use the same header. Set [N] t
 - **Ruby:** [toon-ruby](https://github.com/andrepcg/toon-ruby)
 - **Swift:** [TOONEncoder](https://github.com/mattt/TOONEncoder)
 - **Kotlin:** [Kotlin-Toon Encoder/Decoder](https://github.com/vexpera-br/kotlin-toon)
+
+## Community Tools & Resources
+
+### Web-Based Tools
+
+- **[TOON Tools](https://toontools.vercel.app)** - A comprehensive web-based playground for working with TOON format
+  - **Bidirectional Converters:** JSON ↔ TOON, CSV ↔ TOON, XML → TOON, YAML → TOON
+  - **Token Counter:** Side-by-side comparison with real-time token analysis (uses cl100k_base tokenizer)
+  - **TOON Validator:** Syntax and structure validation with detailed error messages
+  - **Batch Converter:** Drag & drop multiple files for bulk conversion
+  - **Format Playground:** Interactive comparison of all formats (JSON, CSV, YAML, XML, TOON)
+  - **API Endpoint Tester:** Test TOON with live API endpoints
+  - **Privacy-First:** 100% client-side processing, no data collection, works offline
 
 ## Credits
 
