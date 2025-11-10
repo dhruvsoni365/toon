@@ -13,6 +13,9 @@ pnpm benchmark:tokens
 
 # Run retrieval accuracy benchmark (requires API keys)
 pnpm benchmark:accuracy
+
+# Run generation accuracy benchmark (requires API keys)
+pnpm benchmark:generation
 ```
 
 ## Token Efficiency Benchmark
@@ -29,6 +32,35 @@ pnpm benchmark:tokens
 ```
 
 Results are saved to `results/token-efficiency.md`.
+
+## Generation Accuracy Benchmark
+
+Tests how well LLMs can **generate** valid structured output in different formats:
+
+1. **Structured JSON**: Uses native structured output endpoints (e.g., OpenAI's `response_format` with JSON schema)
+2. **TOON**: Prompted generation of TOON format
+3. **Other formats**: CSV, JSON, YAML, XML generation via prompts
+
+The benchmark evaluates:
+- **Validity**: Can the output be parsed?
+- **Completeness**: Does it contain all required fields with correct counts?
+- **Token efficiency**: How many tokens were used?
+
+### Setup
+
+Same as Retrieval Accuracy Benchmark (see below).
+
+### Usage
+
+```bash
+# Full benchmark
+pnpm benchmark:generation
+
+# Dry run (2 tasks only, for testing setup)
+DRY_RUN=true pnpm benchmark:generation
+```
+
+Results are saved to `results/generation-accuracy.md`.
 
 ## Retrieval Accuracy Benchmark
 
@@ -88,19 +120,24 @@ Edit [`src/constants.ts`](./src/constants.ts) to adjust:
 ```
 scripts/
 ├── accuracy-benchmark.ts         # Retrieval accuracy benchmark
+├── generation-benchmark.ts       # Generation accuracy benchmark
 ├── token-efficiency-benchmark.ts # Token counting benchmark
 └── fetch-github-repos.ts         # Update GitHub dataset
 src/
 ├── constants.ts                  # Configuration
 ├── datasets.ts                   # Test data generators
-├── evaluate.ts                   # LLM evaluation
+├── evaluate.ts                   # LLM evaluation (retrieval)
+├── generation-evaluate.ts        # LLM evaluation (generation)
+├── generation-report.ts          # Generation report generator
 ├── formatters.ts                 # Format converters
 ├── normalize.ts                  # Answer normalization
 ├── report.ts                     # Markdown reports
+├── schemas.ts                    # JSON schemas for structured output
 ├── storage.ts                    # Result caching
 ├── types.ts                      # Type definitions
 ├── utils.ts                      # Helpers
 └── questions/                    # Question generators
+    ├── generation.ts             # Generation tasks
     ├── analytics.ts
     ├── event-logs.ts
     ├── github.ts
@@ -115,6 +152,8 @@ data/
 └── github-repos.json             # Top 100 GitHub repos
 results/
 ├── token-efficiency.md           # Token savings report
-├── retrieval-accuracy.md         # Accuracy report
-└── accuracy/models/              # Per-model results (JSON)
+├── retrieval-accuracy.md         # Retrieval accuracy report
+├── generation-accuracy.md        # Generation accuracy report
+├── accuracy/models/              # Per-model retrieval results (JSON)
+└── generation/models/            # Per-model generation results (JSON)
 ```

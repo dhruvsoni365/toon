@@ -439,6 +439,31 @@ Eleven datasets designed to test different structural patterns and validation ca
 
 <!-- /automd -->
 
+### Generation Accuracy
+
+> [!NOTE]
+> This benchmark addresses [GitHub Issue #19](https://github.com/toon-format/toon/issues/19) by comparing TOON against native structured output endpoints.
+
+This benchmark tests LLM's ability to **generate** valid structured output across different formats:
+
+- **Structured JSON**: Native structured output endpoints (e.g., OpenAI's `response_format` with JSON schema validation)
+- **TOON**: Prompted generation of TOON format
+- **Other Formats**: CSV, JSON, YAML, XML generation via prompts
+
+The benchmark evaluates:
+- **Validity Rate**: Percentage of outputs that can be successfully parsed
+- **Completeness Rate**: Percentage of outputs that are valid AND contain all required fields with correct counts
+- **Token Efficiency**: Average tokens used for generation
+
+**To run the benchmark:**
+
+```bash
+cd benchmarks
+pnpm benchmark:generation
+```
+
+Results will be saved to `benchmarks/results/generation-accuracy.md`.
+
 ### Token Efficiency
 
 Token counts are measured using the GPT-5 `o200k_base` tokenizer via [`gpt-tokenizer`](https://github.com/niieani/gpt-tokenizer). Savings are calculated against formatted JSON (2-space indentation) as the primary baseline, with additional comparisons to compact JSON (minified), YAML, and XML. Actual savings vary by model and tokenizer.

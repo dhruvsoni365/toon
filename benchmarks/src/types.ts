@@ -62,3 +62,47 @@ export interface EfficiencyRanking {
   accuracy: number
   tokens: number
 }
+
+/**
+ * Generation task definition
+ */
+export interface GenerationTask {
+  id: string
+  description: string
+  schemaName: string
+  prompt: string
+  expectedCount: number
+  requiredFields: string[]
+}
+
+/**
+ * Generation evaluation result
+ */
+export interface GenerationResult {
+  taskId: string
+  format: string
+  model: string
+  isValid: boolean
+  isComplete: boolean
+  actualCount: number
+  expectedCount: number
+  missingFields: string[]
+  parseError?: string
+  inputTokens?: number
+  outputTokens?: number
+  latencyMs: number
+}
+
+/**
+ * Generation format result aggregation
+ */
+export interface GenerationFormatResult {
+  format: string
+  validityRate: number
+  completenessRate: number
+  averageTokens: number
+  averageLatency: number
+  totalTasks: number
+  validCount: number
+  completeCount: number
+}
